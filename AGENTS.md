@@ -234,3 +234,4 @@ for an answer. In place of the stop rules above:
 - Cite URLs for literature claims, and don't rely on memory for "this is known".
 - Distinguish *verified in Lean*, *checked by computation up to N* and *informal argument*.
 - Record failures as carefully as successes: they're the data of this experiment.
+
