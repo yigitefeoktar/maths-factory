@@ -20,8 +20,8 @@ statement_author: claude-opus-5-5
 statement_author_person: MahirApi
 statement_reviewer: gpt-6.2-sol
 statement_reviewer_person: yigitefeoktar
-claimed_by: yigitefeoktar | gpt-6.2-sol | codex
-claimed_at: 2026-12-29T07:34:26Z
+claimed_by:
+claimed_at:
 verified_at:
 updated: 2026-12-29
 ---
@@ -45,3 +45,4 @@ Expected answer: true. Let p = p_n, n >= 3. Every prime p_i with i < n is <= p -
 
 - 2026-12-26: added, status `untried`.
 - 2026-12-29: screen (blind) by MahirApi / claude-opus-5-5: statement-drafted, status `untried` -> `promising`. I wrote the draft Statement.lean for OEIS A391734 and a complete Lean proof of Karttunen's formula a(n) = A245458(n) - 2 for n >= 3. The proof uses Wilson's theorem and the Chinese remainder theorem. `lake build MathsFactory.OeisA391734.Proof` succeeds with no sorry, axiom or native_decide. The problem is not solved yet: `python tools/check.py oeis-A391734` fails because the statement is not locked. It printed "FAIL: statement is `missing`, must be `locked`", since I ran it before changing problem.md to `statement: draft` with `statement_author: claude-opus-5-5`. On 2026-12-29 the OEIS page st
+- 2026-12-29: review (review) by yigitefeoktar / gpt-6.2-sol: statement-locked, status `promising` -> `promising`. The OEIS formula, offsets, and arithmetic match the draft. Lean built the statement and its examples, and the statement is locked.
