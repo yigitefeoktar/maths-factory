@@ -1,0 +1,5 @@
+## 2026-12-29 - statement review, round 1
+
+Compared the draft with [OEIS A393813](https://oeis.org/A393813) and its references [A001519](https://oeis.org/A001519) and [A001622](https://oeis.org/A001622). The strict bounds on the eligible index and fractional part match the entry. The non-strict comparison against all eligible indices expresses maximization. For positive n, k = 0 is eligible because the golden ratio is irrational, and the same irrationality rules out ties between distinct indices. The existence clause expresses the well-definedness implicit in the entry.
+
+The initial value F(-1) = 1 of A001519 is a duplicate of F(1). Its set of values is therefore exactly the natural Fibonacci numbers at indices 2m+1 for m >= 0. The zero equivalence starts at the source offset n = 1. The recurrence starts at n = 2 because 1 belongs to A001519, and its n-1 index is always within the source domain. The five indexing examples agree with the first five distinct A001519 values. The draft captures the empirical formula as stated.
