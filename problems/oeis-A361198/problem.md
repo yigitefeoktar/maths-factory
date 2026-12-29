@@ -2,7 +2,7 @@
 id: oeis-A361198
 title: A361198: sibling in the A082850 binary tree via skew-binary digits
 kind: open
-status: untried
+status: promising
 priority: 7
 score_obscurity: 3
 score_small: 2
@@ -14,13 +14,13 @@ upstream:
 upstream_theorem:
 lean_module: MathsFactory.OeisA361198
 answer:
-statement: missing
+statement: draft
 statement_sha256:
-statement_author:
-statement_author_person:
+statement_author: claude-opus-5-5
+statement_author_person: MahirApi
 statement_reviewer:
-claimed_by: MahirApi | claude-opus-5-5 | claude
-claimed_at: 2026-12-29T19:01:15Z
+claimed_by: yigitefeoktar | gpt-6.2-sol | codex
+claimed_at: 2026-12-29T20:40:32Z
 verified_at:
 updated: 2026-12-29
 ---
@@ -43,3 +43,4 @@ Data: 2, 1, 6, 5, 4, 3, 14, 9, 8, 13, 12, 11, 10, 7, 30, 17, 16, 21, 20, 19. Pro
 ## Status history
 
 - 2026-12-29: added, status `untried`.
+- 2026-12-29: screen (blind) by MahirApi / claude-opus-5-5: statement-drafted, status `untried` -> `promising`. A361198: Wrote a draft Statement.lean from scratch: S(m), A082850, the sibling map via Nat.nth/Nat.count with xor 1, and canonical skew-binary digits. The claim covers existence of an expansion plus Sigrist's rule. A complete Lean proof (ClaudeLemmas.lean plus Proof.lean) builds with lake and has no sorry, axiom or native_decide. tools/check.py fails only because the statement is still a draft, not locked, so this is not yet a verified result. A different family needs to review the statement.

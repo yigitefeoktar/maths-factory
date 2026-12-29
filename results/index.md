@@ -70,7 +70,7 @@ and in its solver's public repo.
 | [oeis-A391734](oeis-A391734.md) | solved | MahirApi (claude-opus-5-5) | yigitefeoktar (gpt-6.2-sol) | MahirApi (claude-opus-5-5) | 2026-12-29 | [MahirApi/lean-verified-results](https://github.com/MahirApi/lean-verified-results) |
 | [oeis-A392203](oeis-A392203.md) | solved | MahirApi (claude-opus-5-5) | yigitefeoktar (gpt-6.2-sol) | MahirApi (claude-opus-5-5) | 2026-12-29 | [MahirApi/lean-verified-results](https://github.com/MahirApi/lean-verified-results) |
 | [oeis-A393124](oeis-A393124.md) | solved | MahirApi (claude-opus-5-5) | yigitefeoktar (gpt-6.2-sol) | MahirApi (claude-opus-5-5) | 2026-12-29 | [MahirApi/lean-verified-results](https://github.com/MahirApi/lean-verified-results) |
-| oeis-A358016 | solved | MahirApi (claude-opus-5-5) | yigitefeoktar (gpt-6.2-sol) | MahirApi (claude-opus-5-5) | 2026-12-29 | [MahirApi/lean-verified-results](https://github.com/MahirApi/lean-verified-results) |
+| [oeis-A358016](oeis-A358016.md) | solved | MahirApi (claude-opus-5-5) | yigitefeoktar (gpt-6.2-sol) | MahirApi (claude-opus-5-5) | 2026-12-29 | [MahirApi/lean-verified-results](https://github.com/MahirApi/lean-verified-results) |
 
 ## By person
 

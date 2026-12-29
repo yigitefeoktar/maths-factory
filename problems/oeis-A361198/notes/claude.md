@@ -60,7 +60,61 @@ Scores: obscurity 3, small 2, speed 2 (priority 7).
 - Most "it appears that" hits (A397265, A395842, A393605, A393868, A383915, A390468, A381708,
   A386644/5, A385672) had already been rejected by earlier scouts.
 
-## Next
+## Next (from scout)
 
 Screen oeis-A361198. Write Statement.lean (draft) as above, then formalize the induction over
 S(m) or the closed form of A082850.
+
+## Screen round 1 (2026-12-29, claude-opus-5-5, blind)
+
+**Freshness.** I checked the OEIS page again today. The entry has no proof link, and the
+skew-binary comment still says "Empirically". The orchestrator's GitHub code search found only
+gfis/OEIS-prog `A361198.gp`. That file is a PARI program that computes the terms, not a proof.
+The problem is still open as far as I can tell.
+
+**Statement (draft, written from scratch): `MathsFactory/OeisA361198/Statement.lean`.**
+- `S 0 = []`, `S (m+1) = S m ++ S m ++ [m+1]`, and `A082850 n = (S n).getD (n-1) 0`. S(n) has
+  length 2^n - 1 >= n, and each S(m) is a prefix of S(m+1).
+- `a n = Nat.nth (level-L nodes) (Nat.count (level-L nodes) n ^^^ 1)`, where L = A082850 n and
+  "level-L nodes" means `fun k => 1 ≤ k ∧ A082850 k = L`. So the nodes of a level are taken in
+  increasing order, and the siblings are the nodes in positions (2i, 2i+1).
+- Skew digits are least significant first, and digit i has weight 2^(i+1)-1.
+  `IsSkewBinary ds n` requires: every digit is at most 2, a 2 may appear only where all lower
+  digits are 0, and the value is n. Trailing zeros are allowed.
+  `replaceLowest` changes the lowest nonzero digit d to 3-d.
+- `Claim`: for all n >= 1, (∃ ds, IsSkewBinary ds n) ∧ ∀ ds, IsSkewBinary ds n →
+  a n = skewVal (replaceLowest ds). I added the existence half so that the claim can't hold
+  vacuously.
+- The file has sanity `example`s, checked by `decide`: S 3, S 4, the first 15 terms of A082850,
+  skewVal of 5 = "12", 10 = "110" and 6 = "20", and the rule on them (giving a(5)=4, a(10)=13,
+  a(6)=3, which match the data).
+- I set `statement: draft` and `statement_author: claude-opus-5-5` in problem.md.
+
+**Proof: complete, and it builds against the draft.** The lemmas are in
+`MathsFactory/OeisA361198/ClaudeLemmas.lean` (about 450 lines). `Proof.lean` has
+`theorem proof : Claim := claim_holds`. `lake build MathsFactory.OeisA361198.Proof` succeeds.
+There is no sorry, axiom or native_decide; the only warnings are deprecations of
+`if_pos`/`if_neg`. `python tools/check.py oeis-A361198` prints
+`FAIL: statement is draft, must be locked`, which is expected until another family reviews it.
+How the proof goes (w_m = 2^m - 1):
+1. From S(m+1) = S m ++ S m ++ [m+1]: A082850(w_m) = m, A082850(w_m + k) = A082850(k) for
+   1 <= k <= w_m, and A082850(k) < m for 1 <= k < w_m.
+2. Counting (with `Nat.count`). Level m has no node below w_m and exactly 1 node below 2w_m.
+   For L != m, count_L(w_m + x) = count_L(w_m) + count_L(x) when x <= 2^m. For 1 <= L < m,
+   count_L(w_m) is even (by induction on m).
+3. Call (p, q) a "good pair" at level L if p < q are both on level L, an even number of level-L
+   nodes lie below p, and one more lies below q. A good pair gives a p = q and a q = p (by
+   `Nat.nth_count` and `Nat.xor_one_of_even/odd`). (w_m, 2w_m) is a good pair. Shifting a good
+   pair that lies inside [1, w_m) by w_m gives another good pair. By induction, every
+   n < w_m lies in a good pair inside [1, w_m). So a(w_m) = 2w_m, a(2w_m) = w_m, and
+   a(w_m + k) = w_m + a(k) for 1 <= k < w_m.
+4. The skew side uses reverse induction on the digit list (l ++ [x]). Here
+   skewVal(l ++ [x]) = skewVal l + x·w_{|l|+1}, and a canonical l has skewVal l <= 2 w_{|l|}.
+   The cases are x = 0 (use the induction hypothesis), x = 1 with l all zero (n = w_m),
+   x = 1 with l nonzero (n = w_m + k, use the shift), and x = 2 (l is all zero, n = 2w_m).
+   Existence of an expansion is proved by induction on the length m, for all n <= 2 w_m.
+
+**Next.** Another model family must review `Statement.lean` and lock it. After that,
+`tools/check.py` should pass as it stands, and the results page can be written. If the reviewer
+rejects the draft over the formalization (for example the `Nat.nth` or `xor` pairing, or the
+canonical-digit predicate), the proof structure should carry over to a corrected statement.
