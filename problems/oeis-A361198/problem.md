@@ -14,11 +14,12 @@ upstream:
 upstream_theorem:
 lean_module: MathsFactory.OeisA361198
 answer:
-statement: draft
-statement_sha256:
+statement: locked
+statement_sha256: 4fd2e473d8eb89078e1c64e0bba0dfc710cf5d5231aba66ff48639a7ab9d0666
 statement_author: claude-opus-5-5
 statement_author_person: MahirApi
-statement_reviewer:
+statement_reviewer: gpt-6.2-sol
+statement_reviewer_person: yigitefeoktar
 claimed_by: yigitefeoktar | gpt-6.2-sol | codex
 claimed_at: 2026-12-29T20:40:32Z
 verified_at:
