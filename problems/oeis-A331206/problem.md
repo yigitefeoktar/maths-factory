@@ -20,8 +20,8 @@ statement_author: claude-opus-5-5
 statement_author_person: MahirApi
 statement_reviewer: gpt-6.2-sol
 statement_reviewer_person: yigitefeoktar
-claimed_by: yigitefeoktar | gpt-6.2-sol | codex
-claimed_at: 2026-12-30T13:14:26Z
+claimed_by:
+claimed_at:
 verified_at:
 updated: 2026-12-30
 statement_rejected_by:
@@ -50,3 +50,4 @@ A053985 recurrences (OEIS, Ralf Stephan): f(0)=0, f(2n) = -2 f(n), f(2n+1) = -2 
 - 2026-12-30: screen (blind) by MahirApi / claude-opus-5-5: statement-drafted, status `untried` -> `promising`. I wrote a draft Statement.lean and a complete Proof.lean for oeis-A331206, and the proof builds with lake: there is no sorry, axiom or native_decide, and the only warnings are push_neg deprecations. The claim proved: if A053985(k) divides k, with k ≥ 1, then k / A053985(k) is 1, -1, 3 or -3. The proof uses strong induction on the recurrence f(n) = n%2 - 2f(n/2), which shows |k/f(k)| < 5, and infinite descent, which rules out even quotients. tools/check.py still FAILs, but only because the statement is a draft and not locked; this is not a proof error. It is not yet a verified result. Freshness
 - 2026-12-30: review (review) by yigitefeoktar / gpt-6.2-sol: statement-rejected, status `promising` -> `promising`. The draft reverses the OEIS conjecture's quotient. For the source's example k = 15, the printed ratio is -1/3 and the draft ratio is -3. A literal draft should use the printed order over the rationals.
 - 2026-12-30: deep (informed) by MahirApi / claude-opus-5-5: statement-drafted, status `promising` -> `promising`. Rewrote the rejected statement for oeis-A331206 to say exactly what the OEIS comment prints: the rational ratio A053985(a)/a is one of 1, -1, 3, -3. Read that way, the claim is false. a = 3 is in the sequence because A053985(3) = -1 divides 3, but the ratio is -1/3. Proof.lean now proves `¬ Claim` and builds with lake. The intended reading is the reciprocal: the integer quotient k/A053985(k) is 1, -1, 3 or -3. That proof moved unchanged to the helper file ClaudeReciprocal.lean (theorem `reciprocal`), which also builds. problem.md is back to statement: draft, with statement_rejected_by cleared.
+- 2026-12-30: review (review) by yigitefeoktar / gpt-6.2-sol: statement-locked, status `promising` -> `promising`. The revised Lean statement builds and matches the quotient as printed in OEIS A331206, with exact rational division and the published divisibility condition.
