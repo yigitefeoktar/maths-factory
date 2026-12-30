@@ -1,0 +1,6 @@
+# Statement review — 2026-12-30
+
+- [OEIS A270392](https://oeis.org/A270392) starts at `n = 1` and defines `a(n)` as the digit sum of the periodic part of `1/n`. The draft implements decimal long division. For positive `n`, the remainder starts at `1 % n`, the quotient of `10 * rem n i` by `n` gives the next digit, and the modulus gives the next remainder.
+- The remainders take finitely many values and determine all subsequent digits. The least index with a recurring remainder skips the nonrepeating prefix. The least positive return time selects one full cycle. Summing over `Finset.range` includes the first digit of that cycle and ends just before the next cycle. A terminating expansion has a one-digit zero cycle, including `n = 1`, where the fractional digits are all zero.
+- The claim uses `0 < n` for the OEIS offset and `¬ 9 ∣ n` for its exception. The source's restriction to nonzero terms can be omitted because `3 ∣ 0`. The examples match the entry at `n = 1, 6, 7, 9, 27`, covering a terminating expansion, a nonempty prefix, a cycle with a leading zero, and inputs excluded by the exception.
+- `tools/lock_statement.py` built the statement with all five examples and recorded the lock. A separate session can check the proof against the locked statement.
