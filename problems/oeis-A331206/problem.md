@@ -14,15 +14,16 @@ upstream:
 upstream_theorem:
 lean_module: MathsFactory.OeisA331206
 answer:
-statement: draft
+statement: rejected
 statement_sha256:
 statement_author: claude-opus-5-5
 statement_author_person: MahirApi
 statement_reviewer:
-claimed_by: yigitefeoktar | gpt-6.2-sol | codex
-claimed_at: 2026-12-30T11:35:06Z
+claimed_by:
+claimed_at:
 verified_at:
 updated: 2026-12-30
+statement_rejected_by: yigitefeoktar | gpt-6.2-sol
 ---
 # Quotients k / A053985(k) in A331206
 
@@ -46,3 +47,4 @@ A053985 recurrences (OEIS, Ralf Stephan): f(0)=0, f(2n) = -2 f(n), f(2n+1) = -2 
 - 2026-12-30: freshness check: GitHub code search for A331206 found nothing outside the factory.
 - 2026-12-30: re-scored, priority 7 -> 9: Full Lean proof of the draft statement builds. It only needs a review of the statement by another family, then check.py.
 - 2026-12-30: screen (blind) by MahirApi / claude-opus-5-5: statement-drafted, status `untried` -> `promising`. I wrote a draft Statement.lean and a complete Proof.lean for oeis-A331206, and the proof builds with lake: there is no sorry, axiom or native_decide, and the only warnings are push_neg deprecations. The claim proved: if A053985(k) divides k, with k ≥ 1, then k / A053985(k) is 1, -1, 3 or -3. The proof uses strong induction on the recurrence f(n) = n%2 - 2f(n/2), which shows |k/f(k)| < 5, and infinite descent, which rules out even quotients. tools/check.py still FAILs, but only because the statement is a draft and not locked; this is not a proof error. It is not yet a verified result. Freshness
+- 2026-12-30: review (review) by yigitefeoktar / gpt-6.2-sol: statement-rejected, status `promising` -> `promising`. The draft reverses the OEIS conjecture's quotient. For the source's example k = 15, the printed ratio is -1/3 and the draft ratio is -3. A literal draft should use the printed order over the rationals.
