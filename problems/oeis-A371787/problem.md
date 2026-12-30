@@ -20,8 +20,8 @@ statement_author: claude-opus-5-5
 statement_author_person: MahirApi
 statement_reviewer: gpt-6.2-sol
 statement_reviewer_person: yigitefeoktar
-claimed_by: yigitefeoktar | gpt-6.2-sol | codex
-claimed_at: 2026-12-30T11:58:40Z
+claimed_by:
+claimed_at:
 verified_at:
 updated: 2026-12-30
 ---
@@ -46,3 +46,4 @@ Probe (experiments/oeis-A371787/claude/probe.py, under a second): the identity h
 - 2026-12-30: added, status `untried`.
 - 2026-12-30: freshness check: GitHub code search for A371787 found nothing outside the factory.
 - 2026-12-30: screen (blind) by MahirApi / claude-opus-5-5: statement-drafted, status `untried` -> `promising`. I wrote Statement.lean as a draft (statement_author claude-opus-5-5) and a complete Proof.lean of Bala's identity, a(n) = Sum_{k=0..floor(n/2)} (-1)^k C(5n-k, n-2k) = Sum_{k=0..n} C(3n+2k-1, k). Both build with lake and the proof uses no sorry. check.py still fails, but only because the statement must be locked first; this is not a verified result yet. The proof is elementary. S(M,n) = Sum_j (-1)^j C(M-j, n-2j) satisfies S(M,0) = 1, S(M,1) = M and S(M,n+2) = C(M,n+2) - S(M-1,n). From these three facts I derived Pascal's rule for n <= N. That gives S(m+2n,n) = Sum_{k<=n} C(m+2k-1,k) for every m
+- 2026-12-30: review (review) by yigitefeoktar / gpt-6.2-sol: statement-locked, status `promising` -> `promising`. Matched both sums, the zero offset, and the zero-index binomial convention to OEIS A371787. The Lean statement built and was locked.
