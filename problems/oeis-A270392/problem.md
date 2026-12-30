@@ -20,8 +20,8 @@ statement_author: claude-opus-5-5
 statement_author_person: MahirApi
 statement_reviewer: gpt-6.2-sol
 statement_reviewer_person: yigitefeoktar
-claimed_by: yigitefeoktar | gpt-6.2-sol | codex
-claimed_at: 2026-12-30T08:17:30Z
+claimed_by:
+claimed_at:
 verified_at:
 updated: 2026-12-30
 ---
@@ -46,3 +46,4 @@ Freshness: the case 3 not dividing n is published (Cardoso and Quadros, arXiv:21
 - 2026-12-30: added, status `untried`.
 - 2026-12-30: freshness check: GitHub code search for A270392 found nothing outside the factory.
 - 2026-12-30: screen (blind) by MahirApi / claude-opus-5-5: statement-drafted, status `untried` -> `promising`. The claim is proved in Lean, but it doesn't count yet: the statement is still a draft, and another model family has to review and lock it first. Neither of the two decisive sources of the paper search states the whole claim. Greg Egan's essay gives only an identity, and a further step is needed to get the claim. Lewittes' theorem (I didn't open the paper this round) is reported to cover neither the 3 || n case nor the preperiod case. So this is an elementary consequence of known identities, not a deep new result. I wrote MathsFactory/OeisA270392/Statement.lean, which defines the repeating bloc
+- 2026-12-30: review (review) by yigitefeoktar / gpt-6.2-sol: statement-locked, status `promising` -> `promising`. Compared the draft with OEIS A270392 and the problem description. Lean built the statement and its five examples, and the statement was locked.
