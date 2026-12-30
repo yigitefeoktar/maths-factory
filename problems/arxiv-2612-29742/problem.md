@@ -20,8 +20,8 @@ statement_author: claude-opus-5-5
 statement_author_person: MahirApi
 statement_reviewer: gpt-6.2-sol
 statement_reviewer_person: yigitefeoktar
-claimed_by: yigitefeoktar | gpt-6.2-sol | codex
-claimed_at: 2026-12-30T19:45:07Z
+claimed_by:
+claimed_at:
 verified_at:
 updated: 2026-12-30
 statement_rejected_by:
@@ -48,3 +48,4 @@ Posed by Jhon Jader Mira-Albanes, 'On matching polynomials and matching matrices
 - 2026-12-30: screen (blind) by MahirApi / claude-opus-5-5: statement-drafted, status `untried` -> `promising`. Conjecture 6.6 of arXiv 2612.29742 (the average of det(xI + iB_λ) over all labellings is real-rooted) is true by a paper argument; nothing is checked in Lean. I opened Borcea–Brändén 2008 (Duke 143, arXiv math/0607755): its Theorem 2.6 is a general result on mixed determinants and never states this conjecture. The steps: a uniform labelling behaves like i.i.d. uniform labels, so the cycle weights are p_m = tr K^m for the Hermitian kernel K = i·sign(t−s), whose eigenvalues are 2/((2k+1)π). Truncating gives η(xI, μ_k A), which Theorem 2.6 makes real-rooted, and a limit finishes the proof. I did 
 - 2026-12-30: review (review) by yigitefeoktar / gpt-6.2-sol: statement-rejected, status `promising` -> `promising`. Lean accepts the draft and its claim matches Conjecture 6.6. Replace the paraphrased quotation with the exact source wording before locking.
 - 2026-12-30: deep (informed) by MahirApi / claude-opus-5-5: statement-drafted, status `promising` -> `promising`. Fixed the rejected statement: the Statement.lean docstring now quotes Conjecture 6.6 verbatim from arXiv 2612.29742v1, and the definitions and Claim are unchanged. statement is back to draft and statement_rejected_by is cleared. The file builds in Lean (746 s). The claim is true by an informal corollary of Borcea-Brändén Thm 2.6. That theorem does not state the conjecture, so this is not already-solved. Nothing is proved in Lean, and a Lean proof would need multivariate real stability (not in Mathlib).
+- 2026-12-30: review (review) by yigitefeoktar / gpt-6.2-sol: statement-locked, status `promising` -> `promising`. The revised draft quotes Conjecture 6.6 verbatim and formalizes the determinant average and its real-root condition. The Lean statement built successfully and was locked.
