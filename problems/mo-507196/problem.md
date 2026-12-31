@@ -20,8 +20,8 @@ statement_author: claude-opus-5-5
 statement_author_person: MahirApi
 statement_reviewer: gpt-6.2-sol
 statement_reviewer_person: yigitefeoktar
-claimed_by: yigitefeoktar | gpt-6.2-sol | codex
-claimed_at: 2026-12-31T15:34:24Z
+claimed_by:
+claimed_at:
 verified_at:
 updated: 2026-12-31
 ---
@@ -46,3 +46,4 @@ Asked by Marcel K. Goh on MathOverflow (2026-01-19), unanswered when fetched. Th
 - 2026-12-31: added, status `untried`.
 - 2026-12-31: re-scored, priority 6 -> 9: Explicit integer counterexample found (A={-1,1,2}, |B|=24); Lean disproof builds against the draft statement, awaiting another family's review
 - 2026-12-31: screen (blind) by MahirApi / claude-opus-5-5: statement-drafted, status `untried` -> `promising`. Statement 2 of MO 507196 (|(A+B)·A| ≥ |B·A| for all finite sets of reals) is false. Counterexample: A = {-1, 1, 2}, B = {-27,-25,-24,-23,-22,-21,-20,-19,-18,-17,-16,-15,-14,-9,-7,-6,-5,-4,1,3,4,5,11,13} gives |(A+B)·A| = |B·A| − 1. Simulated annealing found it (anneal.py, then minimize.py). An exact Fraction recheck of the first 37-element hit gave 76 < 77. I wrote Statement.lean as a draft, set statement: draft in problem.md, and Proof.lean proves ¬Claim. The cards are computed over ℤ by `decide +kernel` (about 10 minutes) and transferred to ℝ via Int.castRingHom with image_add, image_mul and
+- 2026-12-31: review (review) by yigitefeoktar / gpt-6.2-sol: statement-locked, status `promising` -> `promising`. Compared the draft with MathOverflow Statement 2 and the problem description. The quantifiers, pointwise operations, and inequality agree. The Lean statement built and was locked.
