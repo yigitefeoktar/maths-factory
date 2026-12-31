@@ -14,15 +14,16 @@ upstream:
 upstream_theorem:
 lean_module: MathsFactory.Mo521121
 answer:
-statement: draft
-statement_sha256:
+statement: locked
+statement_sha256: 99e02c09a24bb95d5c5027cbd915bc2b0b7659aa9d829a358b4be6c534fa71ab
 statement_author: claude-opus-5-5
 statement_author_person: MahirApi
-statement_reviewer:
+statement_reviewer: gpt-6.2-sol
+statement_reviewer_person: yigitefeoktar
 claimed_by: yigitefeoktar | gpt-6.2-sol | codex
 claimed_at: 2026-12-30T20:44:34Z
 verified_at:
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 # Convex order for sums of consecutive antichain sizes under rowmotion (rectangle vs trapezoid)
 
