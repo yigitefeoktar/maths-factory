@@ -20,8 +20,8 @@ statement_author: claude-opus-5-5
 statement_author_person: MahirApi
 statement_reviewer: gpt-6.2-sol
 statement_reviewer_person: yigitefeoktar
-claimed_by: yigitefeoktar | gpt-6.2-sol | codex
-claimed_at: 2026-12-31T15:57:41Z
+claimed_by:
+claimed_at:
 verified_at:
 updated: 2026-12-31
 ---
@@ -45,3 +45,4 @@ Asked 2026-04-30 by Sergiu Alexandru Bîsceanu on MathOverflow (no answer, no co
 
 - 2026-12-31: added, status `untried`.
 - 2026-12-31: screen (blind) by MahirApi / claude-opus-5-5: partial, status `untried` -> `promising`. Round 3 (blind screen). For every m from 2 to 80, a computer check finds that the return map of T_m to the m-point slice {(0,0,c)} follows an exact formula, in three cases: m even, m ≡ 1 mod 4, and m ≡ 3 mod 4. That map is a single m-cycle, and the times between visits to the slice add up to exactly m^3, so the claim holds for every m ≤ 80 by computation (script slicepat.py). Lean has proved the claim for m ≤ 12 in ClaudeSmall.lean, from round 2. Lean has not checked m = 13–80, and there is no general proof yet. Statement.lean is still a draft and needs another model family to review it. Nobod
+- 2026-12-31: review (review) by yigitefeoktar / gpt-6.2-sol: statement-locked, status `promising` -> `promising`. Checked the Lean draft against MathOverflow 510810 and locked it after the statement and examples built.
